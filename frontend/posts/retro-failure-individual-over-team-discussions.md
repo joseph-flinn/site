@@ -9,6 +9,7 @@ description: >
 
 ---
 
+
 The last failure that we will review is my failure to cultivate high performing teamwork between
 team members. With my preparation to depart and as I was examining the communication structures on
 my team, I observed a hub-and-spoke communication structure where a lot of the communication on the
