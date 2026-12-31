@@ -2,12 +2,8 @@
   description = "Personal Website";
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixpkgs-unstable"; 
-    opencode = {
-      url = "github:joseph-flinn/opencode";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
   };
-  outputs = { self, nixpkgs, opencode }:
+  outputs = { self, nixpkgs }:
     let
       system = "x86_64-linux"; # Or "aarch64-darwin", etc.
       
@@ -20,7 +16,7 @@
       devShells.x86_64-linux.default = pkgs.mkShell {
         name = "site";
         packages = [
-          pkgs.nodejs_20
+          pkgs.nodejs_24
           pkgs.actionlint
           pkgs.k6
           pkgs.rclone

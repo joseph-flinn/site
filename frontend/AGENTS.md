@@ -75,19 +75,6 @@
 - Vite config in `vite.config.js` with file system access to parent dirs
 - Environment variables from `.env` files via `loadEnv()` from Vite
 
-## Directory Structure
-```
-/app
-├── src/
-│   ├── lib/           # Shared components, utils, layouts
-│   ├── routes/        # SvelteKit route files (+page.svelte, etc.)
-│   └── app.css        # Global styles
-├── posts/             # Markdown blog posts
-├── static/            # Static assets
-├── tests/             # Test scripts (test-links.js)
-└── build/             # Production output (via adapter-static)
-```
-
 ## Special Notes
 - Project uses Svelte 4 (not Svelte 5)
 - No TypeScript files (pure JavaScript)

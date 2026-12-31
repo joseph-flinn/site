@@ -21,7 +21,7 @@ product that does not fulfill a need (including a chocolate bar that fulfills a 
 hard week from my perspective).
 
 Developing a new successful product must include the correct combination of market and timing. It is
-a hard problem to solve, but it not unsolvable. If a process can be defined around new product
+a hard problem to solve, but it is not unsolvable. If a process can be defined around new product
 development, then engineering methodologies can be applied to refine it.
 
 Too often leaders only use intuition to decide what projects and products to pursue. It is a
@@ -38,7 +38,7 @@ management system for the entire organization to use for all projects.
 
 Cooper defined an effective new product development process with his Stage-Gate® [1] system (p.95).
 The product development process is broken down into five phases. Each phase has a review and
-approval gate before the product can progress onto the next phase. All of the work in prior phase
+approval gate before the product can progress onto the next phase. All of the work in prior phases
 must be completed across multiple categories to be approved to continue. 
 
 The first 3 phases are filled with research and data gathering to validate that the product is worth
@@ -47,15 +47,15 @@ until our investment is recouped? Does the return on investment exceed our firm'
 policy?
 
 Leaders must be wary of any of these questions being answered with intuition rather than data.
-Project selection through emotions or politics is symptom of an immature product development system
+Project selection through emotions or politics is a symptom of an immature product development system
 (Kahn p.160). Customers must be extensively interviewed through the entire process to make sure that
-their needs are being met. Not understanding the customer or the market is the number one reasons
+their needs are being met. Not understanding the customer or the market is the number one reason
 that new products fail (Cooper, p.35).
 
 Front-loading the product development process with research and planning increases the lead-time to
 start development. This is often seen as a bad thing in the software world where the drive is to be
 the first to market to capture as much of the market as possible. However, skimping on the initial
-research and planning phases lead to longer development times and more rework causing the overall
+research and planning phases leads to longer development times and more rework causing the overall
 cost of the project to increase significantly. The majority of the costs of a project are in the
 development execution phase. While speed is important, the rest of the new product development
 processes cannot be sacrificed to gain more speed. 
