@@ -22,7 +22,7 @@
   >
     {#if screenSize > 800}
       <div class="flex">
-        <div class="pr-4 font-black text-tin-950">{posts.length} posts</div>
+        <div class="w-24 shrink-0 pr-4 text-right whitespace-nowrap font-black text-tin-950">{posts.length} posts</div>
         <div class="text-tin-700 hover:underline hover:cursor-pointer">
           {seriesName}
         </div>

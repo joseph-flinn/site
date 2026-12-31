@@ -1,7 +1,7 @@
 <script>
   export let data;
 
-  import { page } from '$app/stores';
+  import { base } from '$app/paths';
   import { goto } from '$app/navigation';
   import PageTitle from "$lib/components/PageTitle.svelte";
 
@@ -16,7 +16,7 @@
   <div 
     class="p-2" 
     on:click={() => {
-      goto(`${$page.url.pathname}/${post.slug}`).then(() => {})
+      goto(`${base}/posts/${post.slug}`).then(() => {})
     }}
   >
     {#if screenSize > 800}
