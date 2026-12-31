@@ -1,5 +1,6 @@
 ---
-title: "[Manager Retro] Failure - Withering Personal Friendships"
+title: "Failure - Withering Personal Friendships"
+series: "Manager Retro"
 slug: retro-failure-withering-friendships
 published: 2024-06-17
 description: >

@@ -1,5 +1,6 @@
 ---
-title: "[Manager Retro] Failure - Trap of the Intervenor"
+title: "Failure - Trap of the Intervenor"
+series: "Manager Retro"
 slug: retro-failure-trap-of-intervenor
 published: 2024-07-08
 description: >

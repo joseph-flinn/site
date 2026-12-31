@@ -4,8 +4,14 @@
   import cvDownloadIcon from "$lib/assets/cv-download-icon.svg";
   import linkedinIcon from "$lib/assets/linkedin-brands-solid.svg"
   import githubIcon from "$lib/assets/github-brands-solid.svg"
+  import substackIcon from "$lib/assets/substack-brands-solid.svg"
 
   const data = [
+    {
+      link:"https://josephsflinn.substack.com",
+      img: substackIcon,
+      alt: "Substack logo"
+    },
     {
       link:"https://linkedin.com/in/joseph-flinn", 
       img: linkedinIcon,

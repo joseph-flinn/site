@@ -8,6 +8,7 @@ export const url = dev ? "https:localhost:5173" : "https:/joseph.flinnlab.com"
 export const siteNav = [
   {"name": "home", "path": "/"},
   {"name": "posts", "path": "/posts"},
+  {"name": "series", "path": "/series"},
   {"name": "drip", "path": "/drip"},
   {"name": "about", "path": "/about"}
 ];
