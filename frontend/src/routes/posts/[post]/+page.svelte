@@ -3,6 +3,7 @@
 
   import { onMount } from 'svelte';
   import mermaid from 'mermaid'
+  import SubstackSignup from '$lib/components/SubstackSignup.svelte';
 
   mermaid.initialize({
     theme: 'neutral',
@@ -25,3 +26,5 @@
 <article class="prose prose-tin max-w-none">
   <svelte:component this={data.content} />
 </article>
+
+<SubstackSignup />
