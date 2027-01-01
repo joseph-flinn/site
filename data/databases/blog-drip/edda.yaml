@@ -1,0 +1,9 @@
+edda: 1
+dir: .
+migration_table: edda_migrations
+database:
+  backend: d1
+  d1:
+    account_id: ""
+    database_name: blog-drip
+    api_token_env: CLOUDFLARE_API_TOKEN
