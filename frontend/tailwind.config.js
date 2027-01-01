@@ -4,7 +4,8 @@ const colors = require('tailwindcss/colors')
 
 /** @type {import('tailwindcss').Config} */
 export default {
-  content: ['./src/**/*.{html,js,svelte,ts}'],
+  // The syndication pipeline emits no site markup; keep its identifiers out of the CSS.
+  content: ['./src/**/*.{html,js,svelte,ts}', '!./src/lib/syndication/**'],
   theme: {
     fontSize: {
       xs: ['14px', { lineHeight: '24px', letterSpacing: '-0.03em' }],
