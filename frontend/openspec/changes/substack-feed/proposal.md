@@ -15,7 +15,7 @@ I want to mirror the posts in `frontend/posts/` into Substack, and Substack's im
 - Render Mermaid diagrams (`<Mermaid>` component), tables and block LaTeX math to PNG images automatically. Images are named by content hash and hosted on the existing `blog-images` bucket, so the feed points at them with `<img>`. Inline math becomes bold text.
 - Add GitHub-style `id`s to blog post headings (`rehype-slug`), so link-outs can point to a section. This is a visible improvement on the blog too: headings become linkable.
 - Escape the dollar amounts in `posts/what-how-negotiation.md` that are currently rendered as math, on the blog as well.
-- Add a `/substack/[slug]` preview page that shows exactly the HTML that goes into the feed. It is for checking posts by eye and for copying and pasting into Substack's editor.
+- Add a `/substack/[slug]` preview page, on staging and local builds only (not production), that shows exactly the HTML that goes into the feed. It is for checking posts by eye and for copying and pasting into Substack's editor.
 - Add a build-time check that fails the build when a post contains a component or tag the pipeline can't convert, or a diagram or equation whose PNG hasn't been generated.
 - Add a checklist to `frontend/AGENTS.md` for mirroring new posts.
 - Delivered in phases: the basic feed (absolute URLs, scripts removed, no math or diagrams) works on its own and covers about 95 of the 100 posts before any PNG work is done.

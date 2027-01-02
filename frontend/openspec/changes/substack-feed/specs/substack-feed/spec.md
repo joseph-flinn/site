@@ -52,11 +52,16 @@ Adding the Substack feed SHALL NOT change the output of `/api/rss.xml`.
 - **THEN** `/api/rss.xml` has the same items and fields (apart from date-dependent values such as the copyright year)
 
 ### Requirement: Substack preview page
-The site SHALL serve a prerendered page at `/substack/<slug>` for every post. The page displays that post's syndicated HTML, exactly as it appears in the feed, rendered as HTML for copying into Substack's editor.
+In staging and local builds (any `APP_ENV` other than `production`), the site SHALL serve a prerendered page at `/substack/<slug>` for every post. The page displays that post's syndicated HTML, exactly as it appears in the feed, rendered as HTML for copying into Substack's editor. A production build SHALL NOT include the preview pages.
 
 #### Scenario: Preview matches feed
 - **WHEN** a user opens `/substack/<slug>` for an existing post
 - **THEN** the rendered article body comes from HTML identical to that post's `<content:encoded>` content in `/api/substack.xml`
+
+#### Scenario: Not in production
+- **WHEN** the site is built with `APP_ENV=production` and a user requests `/substack/<slug>`, for any slug
+- **THEN** the build contains no `substack/` pages and the site shows the standard 404 error page
+- **AND** `/api/substack.xml` is still served
 
 #### Scenario: Unknown slug
 - **WHEN** a user requests `/substack/<slug>` for a slug with no post

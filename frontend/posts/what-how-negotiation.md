@@ -62,8 +62,8 @@ desire which is where "negotiation" techniques seem to be relevant.
 How do we get the other party to understand us and our perspective? We persistently ask questions,
 mirror, and label until they feel that we understand theirs. As we are persistently curious and try
 to understand our counterpart's perspective, our WHAT and HOW questions will require them to see
-some of the things from our perspective as well. "How can I stay in this apartment with the $100
-increase when the apartment around the corner is $25 cheaper than the rate right now?" This question
+some of the things from our perspective as well. "How can I stay in this apartment with the \$100
+increase when the apartment around the corner is \$25 cheaper than the rate right now?" This question
 asks the manager to come up with an answer, and to do so with any sort of success requires taking on
 the perspective of the renter. WHAT and HOW questions can not only be used to persistently chase the
 perspective of others, but also ask them to see ours.
