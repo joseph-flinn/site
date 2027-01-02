@@ -33,7 +33,8 @@ const config = {
 				"*",
 				"/about",
 				"/posts",
-				"/api/rss.xml"
+				"/api/rss.xml",
+				"/api/substack.xml"
 			],
 		},
 		paths: {

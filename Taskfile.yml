@@ -9,6 +9,7 @@ tasks:
     cmds:
       - |
         npm run test:links
+        npm run test:syndication
 
 
   build:data:

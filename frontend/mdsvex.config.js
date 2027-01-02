@@ -1,6 +1,7 @@
 import { defineMDSveXConfig as defineConfig } from 'mdsvex';
 import remarkMath from 'remark-math';
 import rehypeKatexSvelte from 'rehype-katex-svelte';
+import rehypeSlug from 'rehype-slug';
 
 import { 
 	remarkDynamicBlobLinks,
@@ -24,6 +25,8 @@ const config = defineConfig({
 		remarkTableWrap,
 	],
 	rehypePlugins: [
+		// Heading ids (GitHub-style slugs); the syndication pipeline links to them.
+		rehypeSlug,
 		rehypeKatexSvelte,
 	],
 	highlight: false,

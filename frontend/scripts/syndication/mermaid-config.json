@@ -1,0 +1,8 @@
+{
+  "theme": "default",
+  "themeVariables": {
+    "xyChart": {
+      "plotColorPalette": "#1d4ed8, #dc2626, #059669, #d97706, #7c3aed, #0891b2, #be185d, #4b5563"
+    }
+  }
+}
