@@ -56,7 +56,7 @@ Posts are mirrored to Substack from a separate feed. `/api/rss.xml` is unchanged
 
 | URL | What it is |
 | --- | ---------- |
-| `/api/substack.xml` | RSS 2.0 feed with every post's full HTML in `<content:encoded>`, for Substack's importer |
+| `/api/substack.xml` | RSS 2.0 feed with every post's full HTML in `<content:encoded>`, for Substack's importer. Set `SUBSTACK_FEED=minimal` at build time for a 6-post test feed (see below) |
 | `/substack/<slug>` | Preview of exactly that post's feed HTML, with a "Copy HTML" button for pasting into Substack's editor. Not in the nav, marked `noindex`. **Staging and local builds only:** an `APP_ENV=production` build writes none, and the URL shows the site's 404 page |
 
 The feed HTML is built by its own pipeline in `src/lib/syndication/`, not by mdsvex. It:
@@ -68,6 +68,15 @@ The feed HTML is built by its own pipeline in `src/lib/syndication/`, not by mds
 - ends each post with "Originally published at …".
 
 A post with an unsupported component or tag, or a missing image, fails the build.
+
+### Test feed (`SUBSTACK_FEED`)
+
+```bash
+SUBSTACK_FEED=minimal APP_ENV=production npm run build   # 6 posts
+SUBSTACK_FEED=full    APP_ENV=production npm run build   # every post (same as unset)
+```
+
+`minimal` is for trial imports into a throwaway Substack publication. Its posts are listed in `MINIMAL_FEED_SLUGS` in `src/lib/syndication/feed-selection.js`: one each with tables, block math, a Mermaid line chart (plus an equation), a Mermaid flowchart and `<details>`, and one ordinary post. Any other value fails the build. Only the feed changes: every post is still rendered and checked, and the preview pages still cover every post. Don't deploy a `minimal` build to production unless you mean to: the live feed would shrink to 6 posts. `npm run test:syndication` tells the two modes apart from the built feed's items.
 
 ### Generated images
 

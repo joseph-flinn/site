@@ -15,11 +15,20 @@ The site SHALL serve a prerendered RSS 2.0 document at `/api/substack.xml` with 
 - **AND** the document parses as XML with root `<rss version="2.0">` declaring `xmlns:content="http://purl.org/rss/1.0/modules/content/"`
 
 ### Requirement: Feed includes every post
-The feed SHALL contain exactly one `<item>` for every markdown post in `frontend/posts/`, sorted by published date, newest first, with no item-count limit.
+Unless `SUBSTACK_FEED=minimal` is set at build time, the feed SHALL contain exactly one `<item>` for every markdown post in `frontend/posts/`, sorted by published date, newest first, with no item-count limit. `SUBSTACK_FEED` SHALL accept `full` (the same as unset) and `minimal`; any other value SHALL fail the build.
 
 #### Scenario: All posts present
 - **WHEN** `frontend/posts/` contains N markdown posts
 - **THEN** the feed contains N `<item>` elements, the first being the most recently published post
+
+#### Scenario: Minimal test feed
+- **WHEN** the site is built with `SUBSTACK_FEED=minimal`
+- **THEN** the feed contains only the six posts in `MINIMAL_FEED_SLUGS`, newest first: together they include a table, block math, a Mermaid flowchart and a Mermaid line chart (`xychart-beta`), a `<details>` section, and one post with none of these
+- **AND** every post is still rendered, so a missing image still fails the build
+
+#### Scenario: Invalid value
+- **WHEN** the site is built with `SUBSTACK_FEED` set to anything other than `full` or `minimal`
+- **THEN** the build fails with a message naming the allowed values
 
 ### Requirement: Item metadata
 Each item SHALL include `<title>` (the displayed post title, including the series prefix when present), `<link>` and `<guid isPermaLink="true">` set to the canonical post URL `<site URL>/posts/<slug>`, `<description>` from the post's description, and `<pubDate>` in RFC 822 format from the post's published date.

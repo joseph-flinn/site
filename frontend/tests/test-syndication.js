@@ -18,6 +18,7 @@ import { prepass } from '../src/lib/syndication/prepass.js';
 import { readPngSize } from '../src/lib/syndication/assets.js';
 import { getSyndicationOrigins } from '../src/lib/syndication/origins.js';
 import { buildSubstackFeed } from '../src/lib/utils/substackFeed.js';
+import { feedMode, selectFeedPosts, MINIMAL_FEED_SLUGS } from '../src/lib/syndication/feed-selection.js';
 import { buildTitle } from '../src/lib/utils/postTitle.js';
 import { XMLParser, XMLValidator } from 'fast-xml-parser';
 
@@ -730,6 +731,39 @@ function runTests() {
     assert(item.pubDate === 'Mon, 12 Feb 2024 00:00:00 GMT', `pubDate: ${item.pubDate}`);
   });
 
+  log(`\n${colors.blue}${colors.bold}Feed selection (SUBSTACK_FEED)${colors.reset}`);
+  test('unset or "full" means every post; "minimal" is accepted; anything else throws', () => {
+    assert(feedMode(undefined) === 'full' && feedMode('') === 'full' && feedMode('full') === 'full', 'full');
+    assert(feedMode('minimal') === 'minimal' && feedMode(' Minimal ') === 'minimal', 'minimal');
+    let threw = false;
+    try { feedMode('mini'); } catch (e) { threw = /SUBSTACK_FEED must be one of full, minimal/.test(e.message); }
+    assert(threw, 'feedMode("mini") should throw naming the allowed values');
+  });
+
+  test(`minimal list has ${MINIMAL_FEED_SLUGS.length} existing posts, kept newest first`, () => {
+    const all = [...rendered.values()];
+    assert(MINIMAL_FEED_SLUGS.length === 6, `expected 6 slugs, got ${MINIMAL_FEED_SLUGS.length}`);
+    const picked = selectFeedPosts(all, 'minimal').map((p) => p.slug);
+    assert(picked.length === 6, `selected ${picked.length}: ${picked.join(', ')}`);
+    const order = all.map((p) => p.slug).filter((s) => picked.includes(s));
+    assert(picked.join() === order.join(), 'order differs from the full feed');
+    assert(selectFeedPosts(all, 'full').length === all.length, 'full should keep every post');
+    let threw = false;
+    try { selectFeedPosts(all.filter((p) => p.slug !== MINIMAL_FEED_SLUGS[0]), 'minimal'); } catch (e) { threw = e.message.includes(MINIMAL_FEED_SLUGS[0]); }
+    assert(threw, 'a missing minimal slug should throw naming it');
+  });
+
+  test('minimal list covers tables, block math, Mermaid flowchart + xychart, <details> and one plain post', () => {
+    const picked = MINIMAL_FEED_SLUGS.map((slug) => rendered.get(slug));
+    const kinds = new Set(picked.flatMap((p) => (p.assets ?? []).map((a) => a.kind)));
+    for (const kind of ['table', 'math', 'mermaid']) assert(kinds.has(kind), `no ${kind} image in the minimal feed`);
+    const diagrams = picked.flatMap((p) => (p.assets ?? []).filter((a) => a.kind === 'mermaid').map((a) => a.source.trim().split(/\s/)[0]));
+    for (const type of ['flowchart', 'xychart-beta']) assert(diagrams.includes(type), `no Mermaid ${type} in the minimal feed (have: ${diagrams.join(', ')})`);
+    assert(picked.some((p) => /<details/.test(p.source)), 'no <details> post in the minimal feed');
+    const plain = picked.filter((p) => !(p.assets ?? []).length && !/<details/.test(p.source));
+    assert(plain.length >= 1, 'no ordinary post (no converted content) in the minimal feed');
+  });
+
   log(`\n${colors.blue}${colors.bold}Built feed and preview pages${colors.reset}`);
   if (!existsSync(FEED_FILE)) {
     log(`${colors.yellow}⏭️  skipped: run after build (APP_ENV=staging npm run build); ${FEED_FILE} not found${colors.reset}`);
@@ -742,8 +776,16 @@ function runTests() {
       items = feed.rss.channel.item ?? [];
     });
 
-    test(`item count equals the number of posts (${posts.length})`, () => {
-      assert(items.length === posts.length, `feed has ${items.length} items`);
+    // The build doesn't record SUBSTACK_FEED, so tell the modes apart by content:
+    // a minimal build has exactly the minimal slugs, anything else must be full.
+    const builtSlugs = items.map((item) => String(item.link).split('/posts/')[1]);
+    const builtMode = builtSlugs.length === MINIMAL_FEED_SLUGS.length
+      && MINIMAL_FEED_SLUGS.every((slug) => builtSlugs.includes(slug)) ? 'minimal' : 'full';
+    const feedPosts = selectFeedPosts([...rendered.values()], builtMode);
+    log(`  built feed looks like SUBSTACK_FEED=${builtMode} (${items.length} items)`);
+
+    test(`item count equals the number of posts for SUBSTACK_FEED=${builtMode} (${feedPosts.length})`, () => {
+      assert(items.length === feedPosts.length, `feed has ${items.length} items`);
     });
 
     // gray-matter gives YAML dates as Date objects, quoted ones as strings.
@@ -752,7 +794,7 @@ function runTests() {
 
     test('items are newest first, first item is the newest post', () => {
       const times = items.map((item) => new Date(item.pubDate).getTime());
-      const newest = Math.max(...[...rendered.values()].map(dateOf));
+      const newest = Math.max(...feedPosts.map(dateOf));
       assert(times[0] === newest, `first item ${items[0]?.pubDate} is not the newest (${new Date(newest).toUTCString()})`);
       const unordered = times.findIndex((t, i) => i > 0 && t > times[i - 1]);
       assert(unordered === -1, `item ${unordered} is newer than the one before it`);
@@ -762,7 +804,7 @@ function runTests() {
 
     test('every post has an item with correct link, guid, title and content:encoded', () => {
       const problems = [];
-      for (const { slug, html, metadata } of rendered.values()) {
+      for (const { slug, html, metadata } of feedPosts) {
         const item = itemsBySlug.get(slug);
         const url = `${EXPECTED_SITE_ORIGIN}/posts/${slug}`;
         if (!item) { problems.push(`${slug}: no item`); continue; }
@@ -778,16 +820,18 @@ function runTests() {
     const PREVIEW_DIR = join(BUILD_DIR, 'substack');
     if (!existsSync(PREVIEW_DIR)) {
       log(`${colors.yellow}⏭️  preview pages skipped: ${PREVIEW_DIR} not found (production build; build with APP_ENV=staging to check them)${colors.reset}`);
-    } else test('every post has a noindex preview page whose article HTML equals content:encoded', () => {
+    } else test('every post has a noindex preview page whose article HTML equals its feed HTML', () => {
+      // Previews cover every post whatever SUBSTACK_FEED is, so compare with the
+      // rendered HTML (which the test above checks equals content:encoded).
       const problems = [];
-      for (const { slug } of rendered.values()) {
+      for (const { slug, html } of rendered.values()) {
         const file = join(BUILD_DIR, 'substack', `${slug}.html`);
         if (!existsSync(file)) { problems.push(`${slug}: ${file} missing`); continue; }
         const page = readFileSync(file, 'utf-8');
         if (!page.includes('<meta name="robots" content="noindex">')) problems.push(`${slug}: no noindex meta`);
         const article = extractPreviewHtml(page);
         if (article === null) problems.push(`${slug}: article#substack-html not found`);
-        else if (article !== itemsBySlug.get(slug)?.['content:encoded']) problems.push(`${slug}: article HTML differs from content:encoded`);
+        else if (article !== html) problems.push(`${slug}: article HTML differs from the feed HTML`);
       }
       assert(problems.length === 0, `${problems.length} problems:\n      ${problems.join('\n      ')}`);
     });
